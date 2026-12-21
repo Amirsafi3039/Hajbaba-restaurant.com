@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مجموعه غذایی حاج بابا</title>
+<style>
+:root{--gold:#d5ad55;--bg:#101010;--panel:#1b1b1b;--muted:#b9b1a1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f2e8;font-family:Tahoma,Arial,sans-serif;line-height:1.8}header{padding:18px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #554321;background:#090909;position:sticky;top:0;z-index:5}header strong{font-size:1.25rem;color:var(--gold)}nav a{color:#eee;text-decoration:none;margin:0 10px;font-size:.92rem}.hero{padding:70px 7%;text-align:center;background:radial-gradient(ellipse at center,#3a2a12 0,#17130d 42%,#101010 75%)}.hero h1{font-size:clamp(2rem,5vw,3.7rem);color:var(--gold);margin:0}.hero p{color:#e2d8c4}.btn,button{background:var(--gold);border:0;border-radius:8px;padding:10px 17px;color:#17120a;font-weight:bold;cursor:pointer}.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}main{max-width:1100px;margin:auto;padding:28px 18px}.section-title{color:var(--gold);border-bottom:1px solid #574522;padding-bottom:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.food,.panel{background:var(--panel);border:1px solid #40331d;border-radius:13px;padding:17px}.food h3{margin:0;color:#f5dfad}.food p{color:var(--muted);font-size:.9rem}.price{color:var(--gold);font-weight:bold}.actions{display:flex;gap:8px;align-items:center;justify-content:space-between}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #3b3326;padding:8px 0}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}input,textarea{width:100%;padding:11px;border-radius:7px;border:1px solid #65502b;background:#101010;color:white;font:inherit}label{font-size:.9rem;color:#e5d7b8}.hidden{display:none}.muted{color:var(--muted);font-size:.85rem}footer{text-align:center;padding:25px;border-top:1px solid #46381e;color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center}@media(max-width:600px){header{align-items:flex-start;gap:10px;flex-direction:column}nav a{margin-left:12px;margin-right:0}.hero{padding:50px 18px}}
+</style>
+</head>
+<body>
+<header><strong>✦ مجموعه غذایی حاج بابا</strong><nav><a href="#menu">منوی غذا</a><a href="#order">ثبت سفارش</a><a href="#contact">تماس با ما</a></nav><div class="top-actions"><button class="outline" onclick="adminLogin()">ورود مدیر</button></div></header>
+<section class="hero"><h1>طعم اصیل، پذیرایی باشکوه</h1><p>مجموعه غذایی حاج بابا | انواع غذاهای ایرانی</p><a class="btn" href="#menu">مشاهده منو و سفارش</a></section>
+<main>
+<section id="menu"><h2 class="section-title">منوی غذاهای ایرانی</h2><div class="grid" id="foods"></div></section>
+<section id="order" style="margin-top:38px"><h2 class="section-title">سبد خرید و ثبت سفارش</h2><div class="panel"><div id="cart"><p class="muted">هنوز غذایی به سبد خرید اضافه نکرده‌اید.</p></div><h3>مجموع: <span class="price" id="total">۰</span> تومان</h3><div class="form-grid"><label>نام و نام خانوادگی<input id="customer" placeholder="نام شما"></label><label>شماره تماس<input id="phone" inputmode="tel" placeholder="شماره تماس"></label><label>آدرس تحویل<textarea id="address" rows="2" placeholder="آدرس کامل"></textarea></label></div><p><label><input type="radio" name="pay" value="online" checked style="width:auto"> پرداخت آنلاین (پس از اتصال درگاه فعال می‌شود)</label>　<label><input type="radio" name="pay" value="cash" style="width:auto"> پرداخت هنگام تحویل</label></p><button onclick="submitOrder()">ثبت سفارش</button><p class="muted">سفارش از طریق سرور ثبت می‌شود. پرداخت آنلاین پس از تنظیم درگاه معتبر فعال خواهد شد.</p></div></section>
+<section id="contact" style="margin-top:38px"><h2 class="section-title">ارتباط با حاج بابا</h2><div class="panel"><p>☎ ۳۵۷۰۲۳۰۰　 |　 ۰۹۱۳۶۰۰۹۷۴۱</p><p>اصفهان، اتوبان فرودگاه، خیابان بوستان، بعد مسجد ابوالفضل، رستوران حاج بابا</p></div></section>
+<section id="admin" class="hidden" style="margin-top:38px"><h2 class="section-title">پنل مدیریت حاج بابا</h2><div class="panel"><p class="muted">داشبورد مدیریت متصل به سرور. دسترسی فقط پس از ورود مدیر امکان‌پذیر است.</p><div class="grid"><div class="food">کل سفارش‌ها<h2 class="price" id="statCount">۰</h2></div><div class="food">سفارش‌های جدید<h2 class="price" id="statNew">۰</h2></div><div class="food">فروش آزمایشی<h2 class="price" id="statSales">۰ تومان</h2></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0"><button onclick="showAdminTab('ordersTab')">مدیریت سفارش‌ها</button><button class="outline" onclick="showAdminTab('menuTab')">مدیریت منو و قیمت‌ها</button><button class="outline" onclick="exportOrders()">خروجی سفارش‌ها (CSV)</button><button class="outline" onclick="renderOrders();updateStats()">به‌روزرسانی</button></div><div id="ordersTab"><h3>فهرست سفارش‌ها</h3><div id="orders"></div></div><div id="menuTab" class="hidden"><h3>ویرایش منو</h3><p class="muted">تغییرات قیمت پس از ذخیره در پایگاه داده سرور ثبت می‌شوند.</p><div id="menuEditor"></div></div></div></section>
+</main><footer>© مجموعه غذایی حاج بابا</footer>
+<script>
+const defaultMenu=[
+ {id:1,title:'چلو کباب گوسفندی',description:'کباب گوسفندی همراه برنج ایرانی',price:488000},
+ {id:2,title:'چلو کباب مرغی',description:'مرغ زعفرانی و برنج',price:280000},
+ {id:3,title:'چلو جوجه',description:'جوجه کباب زعفرانی',price:439000},
+ {id:4,title:'چلو میکس جوجه',description:'ترکیب جوجه کباب و برنج',price:638000},
+ {id:5,title:'چلو میکس کوبیده',description:'کوبیده و جوجه کباب',price:384000},
+ {id:6,title:'چلو مرغ',description:'مرغ و برنج ایرانی',price:388000},
+ {id:7,title:'چلو خورشت',description:'قیمه، قورمه‌سبزی یا لوبیا سبز',price:229000},
+ {id:8,title:'بادمجان',description:'خوراک بادمجان ایرانی',price:189000},
+ {id:9,title:'ماکارانی',description:'ماکارانی مخصوص',price:149000},
+ {id:10,title:'استامبولی پلو',description:'استامبولی پلوی خانگی',price:149000}
+];
+let menu=defaultMenu.slice(),cart=[],submitting=false;
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawMenu(){
+ document.getElementById('foods').innerHTML=menu.map(m=>`<article class="food"><h3>${esc(m.title)}${m.id===9?' <span class="price" style="font-size:.8rem">— چهارشنبه</span>':''}</h3><p>${esc(m.description)}</p><div class="actions"><span class="price">${fa(m.price)} تومان</span><button onclick="add(${m.id})">افزودن</button></div></article>`).join('');
+}
+function add(id){const x=cart.find(a=>a.id===id);if(x)x.q++;else cart.push({id,q:1});drawCart()}
+function drawCart(){
+ const el=document.getElementById('cart');
+ if(!cart.length)el.innerHTML='<p class="muted">سبد خرید خالی است.</p>';
+ else el.innerHTML=cart.map(x=>{const m=menu.find(y=>y.id===x.id);return m?`<div class="cart-row"><span>${esc(m.title)} × ${fa(x.q)}</span><span>${fa(m.price*x.q)} تومان <button class="outline" onclick="removeOne(${x.id})">−</button></span></div>`:''}).join('');
+ document.getElementById('total').textContent=fa(cart.reduce((sum,x)=>{const m=menu.find(y=>y.id===x.id);return sum+(m?m.price*x.q:0)},0));
+}
+function removeOne(id){const x=cart.find(a=>a.id===id);if(x.q>1)x.q--;else cart=cart.filter(a=>a.id!==id);drawCart()}
+async function refreshPublicMenu(){
+ try{const r=await fetch('/api/menu');const d=await r.json();if(!r.ok)throw new Error(d.error||'منو دریافت نشد');menu=d.menu;drawMenu();drawCart();}
+ catch(e){drawMenu();drawCart();console.error(e)}
+}
+async function submitOrder(){
+ if(submitting)return;
+ if(!cart.length)return alert('ابتدا یک غذا انتخاب کنید.');
+ const name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),address=document.getElementById('address').value.trim();
+ if(!name||!phone||!address)return alert('لطفاً نام، شماره تماس و آدرس را وارد کنید.');
+ submitting=true;
+ const btn=document.querySelector('#order button[onclick="submitOrder()"]');if(btn)btn.disabled=true;
+ try{
+  const response=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,address,pay:document.querySelector('input[name=pay]:checked').value,items:cart.map(x=>({menuId:x.id,quantity:x.q}))})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'ثبت سفارش انجام نشد.');
+  if(data.redirectUrl){window.location.href=data.redirectUrl;return;}
+  alert('سفارش با موفقیت ثبت شد. کد سفارش: '+data.orderId);
+  cart=[];drawCart();
+ }catch(e){alert(e.message+' اگر سایت روی سرور نصب نشده باشد، API در دسترس نیست.');}
+ finally{submitting=false;if(btn)btn.disabled=false;}
+}
+async function adminLogin(){
+ const username=prompt('نام کاربری مدیر را وارد کنید:');if(!username)return;
+ const password=prompt('رمز عبور مدیر را وارد کنید:');if(!password)return;
+ try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});const d=await r.json();if(!r.ok)throw new Error(d.error||'ورود ناموفق');document.getElementById('admin').classList.remove('hidden');await loadAdmin();document.getElementById('admin').scrollIntoView({behavior:'smooth'});}catch(e){alert(e.message)}
+}
+async function loadAdmin(){await renderOrders();await drawMenuEditor();await updateStats();}
+function showAdminTab(id){document.getElementById('ordersTab').classList.toggle('hidden',id!=='ordersTab');document.getElementById('menuTab').classList.toggle('hidden',id!=='menuTab')}
+async function adminFetch(url,options={}){const r=await fetch(url,options);const d=await r.json();if(!r.ok)throw new Error(d.error||'خطای سرور');return d}
+async function updateStats(){try{const d=await adminFetch('/api/admin/stats');document.getElementById('statCount').textContent=fa(d.totalOrders);document.getElementById('statNew').textContent=fa(d.newOrders);document.getElementById('statSales').textContent=fa(d.salesTotal)+' تومان'}catch(e){console.error(e)}}
+async function setStatus(id,status){try{await adminFetch('/api/admin/orders/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});await renderOrders();await updateStats()}catch(e){alert(e.message)}}
+async function renderOrders(){
+ try{
+  const {orders}=await adminFetch('/api/admin/orders');
+  document.getElementById('orders').innerHTML=orders.length?orders.map(o=>`<div class="food" style="margin:12px 0"><b>سفارش ${esc(o.id)} — ${esc(o.customer_name)}</b><p>${o.items.map(x=>esc(x.title)+' × '+fa(x.quantity)).join('، ')}</p><p>تماس: ${esc(o.phone)}<br>آدرس: ${esc(o.address)}</p><p>مبلغ: <span class="price">${fa(o.total)} تومان</span> | روش: ${o.payment_method==='online'?'آنلاین':'هنگام تحویل'} | وضعیت پرداخت: ${esc(o.payment_status||'نامشخص')} ${o.ref_id?'| کد پیگیری: '+esc(o.ref_id):''}</p><label>وضعیت سفارش<select onchange="setStatus('${esc(o.id)}',this.value)" style="display:block;margin:6px 0;padding:9px;background:#101010;color:white;border:1px solid #65502b;border-radius:7px"><option ${o.status==='جدید'?'selected':''}>جدید</option><option ${o.status==='در حال آماده‌سازی'?'selected':''}>در حال آماده‌سازی</option><option ${o.status==='آماده ارسال'?'selected':''}>آماده ارسال</option><option ${o.status==='تحویل شد'?'selected':''}>تحویل شد</option><option ${o.status==='لغو شد'?'selected':''}>لغو شد</option></select></label></div>`).join(''):'<p class="muted">هنوز سفارشی ثبت نشده است.</p>';
+ }catch(e){document.getElementById('orders').textContent=e.message}
+}
+async function drawMenuEditor(){
+ try{
+  const {menu:items}=await adminFetch('/api/admin/menu');
+  document.getElementById('menuEditor').innerHTML=items.map(m=>`<div class="cart-row"><label style="flex:1">${esc(m.title)}<input id="price${m.id}" type="number" min="0" max="1000000000" step="1" value="${m.price}" style="margin-top:5px"></label><button onclick="updatePrice(${m.id})">ذخیره</button></div>`).join('');
+ }catch(e){document.getElementById('menuEditor').textContent=e.message}
+}
+async function updatePrice(id){
+ const v=Number(document.getElementById('price'+id).value);
+ if(!Number.isSafeInteger(v)||v<0)return alert('قیمت معتبر وارد کنید.');
+ try{await adminFetch('/api/admin/menu/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({price:v})});await refreshPublicMenu();await drawMenuEditor();alert('قیمت در سرور ذخیره شد.')}catch(e){alert(e.message)}
+}
+async function exportOrders(){
+ try{
+  const {orders}=await adminFetch('/api/admin/orders');if(!orders.length)return alert('سفارشی برای خروجی وجود ندارد.');
+  const safe=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return s};
+  const rows=[['شناسه','نام','تلفن','آدرس','اقلام','مبلغ','پرداخت','وضعیت'],...orders.map(o=>[o.id,o.customer_name,o.phone,o.address,o.items.map(x=>x.title+' x '+x.quantity).join(' / '),o.total,o.payment_method,o.status])];
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+safe(v).replaceAll('"','""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),ael=document.createElement('a');ael.href=url;ael.download='hajibaba-orders.csv';ael.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(e){alert(e.message)}
+}
+refreshPublicMenu();
+</script></body></html>
